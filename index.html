@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egret BD — বক Field Guide for Bangladesh</title>
+<meta name="description" content="Offline bilingual EN/বাংলা field guide to the egrets and herons (বক) of Bangladesh: species, identification helper, size checker, sighting log and quiz.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <svg class="egret-mark" viewBox="0 0 120 90" aria-hidden="true"><path d="M18 78 L34 46 Q30 30 44 22 Q40 12 52 8 L86 2 L54 14 Q62 24 56 34 Q72 36 84 48 L104 74 L66 56 Q58 66 46 68 L44 80 L40 80 L38 69 Q26 74 18 78 Z" fill="currentColor"/></svg>
+    <div>
+      <h1 id="appTitle">Egret BD</h1>
+      <p id="appSub" class="sub"></p>
+    </div>
+    <button id="langToggle" class="lang-btn" type="button">বাংলা</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+</header>
+
+<main>
+  <section id="panel-guide" class="panel"></section>
+
+  <section id="panel-species" class="panel" hidden>
+    <div class="controls">
+      <input id="spSearch" type="search" autocomplete="off">
+      <div class="chips" id="spChips"></div>
+    </div>
+    <p id="spCount" class="muted"></p>
+    <div id="spGrid" class="grid"></div>
+    <p id="spEmpty" class="empty" hidden></p>
+  </section>
+
+  <section id="panel-identify" class="panel" hidden>
+    <p id="idIntro" class="muted"></p>
+    <div id="idClues"></div>
+    <button id="idRun" class="primary" type="button"></button>
+    <div id="idResults"></div>
+    <p id="idDisclaimer" class="muted small"></p>
+  </section>
+
+  <section id="panel-tools" class="panel" hidden>
+    <div class="card">
+      <h2 id="toolTitle"></h2>
+      <p id="toolIntro" class="muted"></p>
+      <label class="field"><span id="toolLabel"></span>
+        <input id="lenInput" type="number" min="1" max="300" step="1" inputmode="numeric">
+      </label>
+      <button id="lenRun" class="primary" type="button"></button>
+      <div id="lenResult"></div>
+    </div>
+  </section>
+
+  <section id="panel-log" class="panel" hidden>
+    <div class="card">
+      <h2 id="logTitle"></h2>
+      <form id="logForm" novalidate>
+        <label class="field"><span data-i18n="species"></span><select id="logSpecies"></select></label>
+        <label class="field"><span data-i18n="place"></span><input id="logPlace" type="text" maxlength="80"></label>
+        <label class="field"><span data-i18n="date"></span><input id="logDate" type="date"></label>
+        <label class="field"><span data-i18n="count"></span><input id="logCount" type="number" min="1" step="1" inputmode="numeric"></label>
+        <label class="field"><span data-i18n="note"></span><input id="logNote" type="text" maxlength="140"></label>
+        <p id="logError" class="error" role="alert" hidden></p>
+        <button class="primary" type="submit" data-i18n="add"></button>
+      </form>
+    </div>
+    <p id="logTotals" class="muted"></p>
+    <div id="logList"></div>
+    <p id="logEmpty" class="empty" hidden></p>
+    <div class="card">
+      <h3 data-i18n="dataTitle"></h3>
+      <div class="row">
+        <button id="logExport" type="button" data-i18n="export"></button>
+        <label class="file-btn"><span data-i18n="import"></span><input id="logImport" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <label class="field"><span data-i18n="eraseLabel"></span><input id="logErase" type="text" autocomplete="off"></label>
+      <button id="logEraseBtn" class="danger" type="button" data-i18n="erase"></button>
+      <p id="logMsg" class="muted" role="status"></p>
+    </div>
+  </section>
+
+  <section id="panel-quiz" class="panel" hidden>
+    <p id="quizBest" class="muted"></p>
+    <div id="quizBox"></div>
+    <button id="quizSubmit" class="primary" type="button"></button>
+    <p id="quizResult" role="status"></p>
+  </section>
+</main>
+
+<footer><p id="footNote" class="muted small"></p></footer>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
